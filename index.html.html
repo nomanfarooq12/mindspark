@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindSpark — Elevate Your Intellect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0d0d1e;
+            --card-dark: #12121a;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            
+            /* Accent Colors */
+            --gold: #f7c948;
+            --coral: #ff6b6b;
+            --teal: #4ecdc4;
+            --violet: #a78bfa;
+            
+            /* Dynamic active states */
+            --bg: var(--bg-dark);
+            --card: var(--card-dark);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .light-mode {
+            --bg: #f0f2f5;
+            --card: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'DM Sans', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            transition: var(--transition);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            padding-bottom: 70px; /* Space for bottom nav */
+        }
+
+        h1, h2, h3, .font-heading {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+        }
+
+        /* --- TOP HEADER BAR --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: rgba(18, 18, 26, 0.4);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, var(--gold), var(--coral));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .streak-badge {
+            background: rgba(255, 107, 107, 0.15);
+            color: var(--coral);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .pro-btn {
+            background: linear-gradient(135deg, var(--gold), #f59e0b);
+            color: #000;
+            font-weight: bold;
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            box-shadow: 0 0 15px rgba(247, 201, 72, 0.4);
+        }
+
+        .pro-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(247, 201, 72, 0.6);
+        }
+
+        /* --- STATS & XP BAR --- */
+        .xp-container {
+            padding: 12px 16px;
+            background: rgba(0,0,0,0.15);
+        }
+        .xp-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            color: var(--text-muted);
+        }
+        .xp-bar-bg {
+            background: rgba(255,255,255,0.1);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .xp-bar-fill {
+            background: linear-gradient(90deg, var(--teal), var(--violet));
+            width: 0%;
+            height: 100%;
+            transition: width 0.5s ease-out;
+        }
+
+        /* --- VIEWS CONTAINER --- */
+        .view {
+            display: none;
+            flex-direction: column;
+            padding: 16px;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            flex-grow: 1;
+            animation: fadeIn 0.3s ease;
+        }
+        .view.active {
+            display: flex;
+        }
+
+        /* --- HOME SCREEN SPECIFICS --- */
+        .daily-challenge-box {
+            background: linear-gradient(135deg, rgba(247,201,72,0.1), rgba(167,139,250,0.05));
+            border: 2px solid var(--gold);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 24px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(247, 201, 72, 0.1);
+            transition: var(--transition);
+        }
+        .daily-challenge-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(247, 201, 72, 0.25);
+        }
+        .daily-title {
+            color: var(--gold);
+            font-size: 1.25rem;
+            margin-bottom: 4px;
+        }
+
+        .grid-modes {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .mode-card {
+            background-color: var(--card);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 140px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.03);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .mode-card:hover {
+            transform: translateY(-4px);
+        }
+        .mode-card.word { border-top: 4px solid var(--teal); }
+        .mode-card.num { border-top: 4px solid var(--coral); }
+        .mode-card.logic { border-top: 4px solid var(--violet); }
+        .mode-card.memory { border-top: 4px solid var(--gold); }
+
+        .mode-icon { font-size: 2rem; margin-bottom: 12px; }
+        .mode-name { font-size: 1.1rem; margin-bottom: 4px; }
+        .mode-desc { font-size: 0.75rem; color: var(--text-muted); }
+
+        /* --- BOTTOM NAVIGATION BAR --- */
+        nav.bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 65px;
+            background: rgba(18, 18, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 99;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: var(--transition);
+            flex-grow: 1;
+            padding: 8px 0;
+        }
+        .nav-item.active {
+            color: var(--teal);
+            font-weight: bold;
+        }
+        .nav-item span.icon {
+            font-size: 1.3rem;
+            margin-bottom: 2px;
+        }
+
+        /* --- WORDSPARK GAME UI --- */
+        .wordle-grid {
+            display: grid;
+            grid-template-rows: repeat(6, 1fr);
+            gap: 5px;
+            width: 280px;
+            margin: 20px auto;
+        }
+        .wordle-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+        }
+        .wordle-tile {
+            aspect-ratio: 1;
+            border: 2px solid rgba(255,255,255,0.15);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+        .wordle-tile.pop { transform: scale(1.1); border-color: var(--text-muted); }
+        .wordle-tile.correct { background-color: #22c55e !important; border-color: #22c55e !important; color: white; }
+        .wordle-tile.present { background-color: #eab308 !important; border-color: #eab308 !important; color: white; }
+        .wordle-tile.absent { background-color: #374151 !important; border-color: #374151 !important; color: white; }
+
+        .keyboard {
+            display: grid;
+            gap: 6px;
+            width: 100%;
+            max-width: 500px;
+            margin: 10px auto;
+        }
+        .keyboard-row {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+        }
+        .key {
+            background-color: rgba(255,255,255,0.1);
+            color: var(--text-main);
+            border: none;
+            padding: 14px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            flex-grow: 1;
+            max-width: 40px;
+            text-align: center;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .key.wide { max-width: 65px; font-size: 0.75rem; }
+        .key.correct { background-color: #22c55e; }
+        .key.present { background-color: #eab308; }
+        .key.absent { background-color: #374151; color: #9ca3af; }
+
+        /* --- GENERAL GAME INTERFACE UTILITIES --- */
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .timer-box {
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.05);
+        }
+        .timer-box.urgent {
+            color: var(--coral);
+            animation: shake 0.5s infinite;
+        }
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .btn-option {
+            background-color: var(--card);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: var(--text-main);
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-option:hover { background-color: rgba(255,255,255,0.05); }
+        
+        .difficulty-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .diff-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-main);
+            padding: 6px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .diff-btn.active {
+            background: var(--violet);
+            color: white;
+            font-weight: bold;
+        }
+
+        /* --- NUMSPARK & LOGICSPARK SPECIFICS --- */
+        .display-question {
+            background: var(--card);
+            padding: 40px 20px;
+            border-radius: 16px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+            margin: 20px 0;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .feedback-toast {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            height: 30px;
+            margin-top: 10px;
+        }
+
+        /* --- MEMORYSPARK SPECIFICS --- */
+        .memory-grid {
+            display: grid;
+            gap: 10px;
+            margin: 20px auto;
+            width: 100%;
+            max-width: 400px;
+        }
+        .memory-card {
+            aspect-ratio: 1;
+            background-color: var(--card);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.4s ease;
+        }
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+        }
+        .memory-card.matched {
+            border-color: var(--teal);
+            box-shadow: 0 0 15px rgba(78, 205, 196, 0.4);
+        }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            border-radius: 10px;
+        }
+        .card-front {
+            background-color: #1e1e2f;
+            color: var(--gold);
+            font-weight: bold;
+        }
+        .card-back {
+            background-color: #2a2a40;
+            transform: rotateY(180deg);
+        }
+
+        /* --- LEADERBOARD & BADGES & SETTINGS UI --- */
+        .badge-row-home {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+        .badge-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .badge-icon.unlocked {
+            background: linear-gradient(135deg, rgba(167,139,250,0.2), rgba(78,205,196,0.2));
+            border-color: var(--teal);
+        }
+        .leaderboard-list, .badge-grid-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            background: var(--card);
+            padding: 12px 16px;
+            border-radius: 8px;
+            align-items: center;
+        }
+        .leaderboard-item.user-row {
+            border: 1px solid var(--gold);
+            background: rgba(247, 201, 72, 0.05);
+        }
+        
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card);
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        
+        /* --- TOGGLE SWITCH --- */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px; width: 18px;
+            left: 4px; bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: var(--teal); }
+        input:checked + .slider:before { transform: translateX(24px); }
+
+        /* --- MODAL DIALOGS --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-content {
+            background: var(--card-dark);
+            border-radius: 24px;
+            padding: 30px;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: white;
+        }
+        .modal-btn-close {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        /* --- ADVERTISEMENT BANNER PLACEHOLDER --- */
+        .ad-banner {
+            position: fixed;
+            bottom: 65px;
+            left: 0; right: 0;
+            height: 35px;
+            background: #23232f;
+            color: #6b7280;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            z-index: 98;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes modalPop { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+
+        /* --- HELPER STYLES --- */
+        .mt-20 { margin-top: 20px; }
+        .mb-20 { margin-bottom: 20px; }
+        .text-center { text-align: center; }
+        .color-gold { color: var(--gold); }
+        .color-teal { color: var(--teal); }
+        .color-violet { color: var(--violet); }
+        .color-coral { color: var(--coral); }
+        
+        .primary-btn {
+            background: linear-gradient(135deg, var(--teal), var(--violet));
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .primary-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(78,205,196,0.3); }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar { height: 4px; width: 4px; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container" onclick="showView('home')">
+            <h1 class="logo-text">MindSpark ⚡</h1>
+        </div>
+        <div class="header-actions">
+            <div id="display-streak" class="streak-badge">🔥 1 Day</div>
+            <button class="pro-btn" onclick="openProModal()">Go Pro ⭐</button>
+        </div>
+    </header>
+
+    <div class="xp-container">
+        <div class="xp-header">
+            <span id="player-level">Level 1 Voyager</span>
+            <span id="player-xp-text">0 / 500 XP</span>
+        </div>
+        <div class="xp-bar-bg">
+            <div id="player-xp-bar" class="xp-bar-fill"></div>
+        </div>
+    </div>
+
+    <div id="view-home" class="view active">
+        <div class="daily-challenge-box" onclick="startDailyChallenge()">
+            <h3 class="daily-title">⚡ Daily Spark Challenge</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Complete today's curated cognitive word challenge to double your points!</p>
+        </div>
+
+        <h2 class="mb-20 font-heading" style="font-size: 1.2rem; letter-spacing: 0.5px;">COGNITIVE SECTOR LABS</h2>
+        <div class="grid-modes">
+            <div class="mode-card word" onclick="startWordSpark(false)">
+                <div>
+                    <div class="mode-icon">🔤</div>
+                    <div class="mode-name font-heading">WordSpark</div>
+                    <div class="mode-desc">Decipher secret 5-letter matrices using immediate feedback architecture.</div>
+                </div>
+            </div>
+            <div class="mode-card num" onclick="startNumSpark()">
+                <div>
+                    <div class="mode-icon">🧮</div>
+                    <div class="mode-name font-heading">NumSpark</div>
+                    <div class="mode-desc">Perform rapid arithmetic calculations under dynamic time degradation conditions.</div>
+                </div>
+            </div>
+            <div class="mode-card logic" onclick="startLogicSpark()">
+                <div>
+                    <div class="mode-icon">🧩</div>
+                    <div class="mode-name font-heading">LogicSpark</div>
+                    <div class="mode-desc">Analyze sequential structural strings and interpolate structural missing variables.</div>
+                </div>
+            </div>
+            <div class="mode-card memory" onclick="startMemorySpark()">
+                <div>
+                    <div class="mode-icon">👁️</div>
+                    <div class="mode-name font-heading">MemorySpark</div>
+                    <div class="mode-desc">Map spatial configurations and match distributed identical sensory coordinates.</div>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="mb-20 font-heading" style="font-size: 1rem;">COLLECTED ACHIEVEMENTS</h3>
+        <div id="home-badges-row" class="badge-row-home">
+            </div>
+    </div>
+
+    <div id="view-wordspark" class="view">
+        <div class="game-header">
+            <h2 class="font-heading color-teal">WordSpark</h2>
+            <button class="diff-btn" onclick="showView('home')">Quit</button>
+        </div>
+        <p id="wordspark-mode-indicator" class="text-center" style="font-size:0.85rem; color: var(--gold);"></p>
+        <div id="wordle-grid-container" class="wordle-grid"></div>
+        <div id="wordle-keyboard" class="keyboard"></div>
+    </div>
+
+    <div id="view-numspark" class="view">
+        <div class="game-header">
+            <h2 class="font-heading color-coral">NumSpark</h2>
+            <div id="numspark-timer" class="timer-box">30s</div>
+        </div>
+        <div class="difficulty-selector">
+            <button id="btn-diff-easy" class="diff-btn active" onclick="setNumDifficulty('easy')">Easy</button>
+            <button id="btn-diff-medium" class="diff-btn" onclick="setNumDifficulty('medium')">Medium</button>
+            <button id="btn-diff-hard" class="diff-btn" onclick="setNumDifficulty('hard')">Hard</button>
+        </div>
+        <p class="text-center" id="numspark-progress">Question 1/10</p>
+        <div id="numspark-question" class="display-question">--</div>
+        <div id="numspark-feedback" class="feedback-toast"></div>
+        <div id="numspark-options" class="option-grid"></div>
+    </div>
+
+    <div id="view-logicspark" class="view">
+        <div class="game-header">
+            <h2 class="font-heading color-violet">LogicSpark</h2>
+            <div id="logicspark-timer" class="timer-box">45s</div>
+        </div>
+        <p class="text-center" id="logicspark-progress">Puzzle 1/10</p>
+        <div id="logicspark-question" class="display-question" style="font-size: 1.6rem;">--</div>
+        <div id="logicspark-feedback" class="feedback-toast"></div>
+        <div id="logicspark-options" class="option-grid"></div>
+    </div>
+
+    <div id="view-memoryspark" class="view">
+        <div class="game-header">
+            <h2 class="font-heading color-gold">MemorySpark</h2>
+            <div id="memoryspark-timer" class="timer-box">0s</div>
+        </div>
+        <div class="difficulty-selector">
+            <button id="btn-mem-4" class="diff-btn active" onclick="setMemoryGrid(4)">4x4 Standard</button>
+            <button id="btn-mem-6" class="diff-btn" onclick="setMemoryGrid(6)">6x6 Pro</button>
+        </div>
+        <div id="memory-grid-container" class="memory-grid"></div>
+    </div>
+
+    <div id="view-leaderboard" class="view">
+        <h2 class="font-heading mb-20 text-center">GLOBAL ARCHIVES</h2>
+        <p class="text-center" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">Top neural sync operational scores recorded worldwide.</p>
+        <div id="leaderboard-target" class="leaderboard-list"></div>
+    </div>
+
+    <div id="view-badges" class="view">
+        <h2 class="font-heading mb-20 text-center">SYNAPTIC TROPHY HALL</h2>
+        <div id="badges-grid-target" class="badge-grid-list"></div>
+    </div>
+
+    <div id="view-settings" class="view">
+        <h2 class="font-heading mb-20 text-center">SYSTEM PARAMS</h2>
+        
+        <div class="setting-row">
+            <div>
+                <h4>Acoustic Telemetry Feedback</h4>
+                <p style="font-size:0.75rem; color:var(--text-muted);">Play synthesis tones on behavioral responses.</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="setting-sound" checked onchange="toggleSoundSetting()">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="setting-row">
+            <div>
+                <h4>Photonic Polarization (Light Mode)</h4>
+                <p style="font-size:0.75rem; color:var(--text-muted);">Invert layout presentation contrast grids.</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="setting-lightmode" onchange="toggleLightModeSetting()">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <button class="primary-btn mt-20" style="background: var(--coral);" onclick="resetSystemProgress()">HARD RESET CORE DATA</button>
+    </div>
+
+    <nav class="bottom-nav">
+        <div id="nav-home" class="nav-item active" onclick="showView('home')">
+            <span class="icon">🏠</span><span>Home</span>
+        </div>
+        <div id="nav-leaderboard" class="nav-item" onclick="showView('leaderboard')">
+            <span class="icon">🏆</span><span>Rank</span>
+        </div>
+        <div id="nav-badges" class="nav-item" onclick="showView('badges')">
+            <span class="icon">🏅</span><span>Badges</span>
+        </div>
+        <div id="nav-settings" class="nav-item" onclick="showView('settings')">
+            <span class="icon">⚙️</span><span>Config</span>
+        </div>
+    </nav>
+
+    <div class="ad-banner" id="ad-banner-box">
+        Ad Area — Support development or Upgrade to Pro to eliminate telemetry trackers
+    </div>
+
+    <div id="global-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 id="modal-title" class="font-heading mb-20">Alert</h2>
+            <div id="modal-body">Custom text injection point.</div>
+            <button class="modal-btn-close" onclick="closeModal()">Acknowledge System Log</button>
+        </div>
+    </div>
+
+    <script>
+        // --- BUILT-IN CORE REPOS ---
+        const WORD_POOL = ['APPLE', 'BEACH', 'CHAIR', 'DRIVE', 'EARTH', 'FLAME', 'GIANT', 'HOUSE', 'IMAGE', 'JUICE', 'KNIFE', 'LIGHT', 'MONEY', 'NIGHT', 'OCEAN', 'PAPER', 'QUEEN', 'RIVER', 'SMART', 'TRAIN', 'UNDER', 'VOICE', 'WATER', 'YOUTH', 'ZEBRA', 'BRAIN', 'SPARK', 'FLASH', 'LOGIC', 'MATCH', 'COUNT', 'THINK', 'FOCUS', 'SHARP', 'SPACE', 'PLANT', 'CLOCK', 'SOUND', 'WORLD', 'FRUIT', 'GLASS', 'HEART', 'SMILE', 'CANDY', 'PIZZA', 'STORM', 'CLOUD', 'BRICK', 'CROWN', 'FLUID', 'GHOST', 'LEAFY', 'SHARK', 'STONE', 'TIGER', 'WHALE'];
+        
+        const LOGIC_PATTERNS = [
+            { seq: "2, 4, 8, ?, 32", ans: "16", options: ["12", "14", "16", "20"] },
+            { seq: "1, 3, 9, 27, ?", ans: "81", options: ["36", "45", "64", "81"] },
+            { seq: "5, 10, 15, ?, 25", ans: "20", options: ["18", "20", "22", "24"] },
+            { seq: "1, 1, 2, 3, 5, ?, 13", ans: "8", options: ["6", "7", "8", "9"] },
+            { seq: "100, 90, 80, ?, 60", ans: "70", options: ["75", "70", "65", "68"] },
+            { seq: "3, 6, 11, 18, ?", ans: "27", options: ["23", "25", "27", "29"] },
+            { seq: "2, 6, 12, 20, ?", ans: "30", options: ["26", "28", "30", "32"] },
+            { seq: "1, 4, 9, 16, ?", ans: "25", options: ["20", "22", "24", "25"] },
+            { seq: "A, C, E, G, ?", ans: "I", options: ["H", "I", "J", "K"] },
+            { seq: "Z, X, V, T, ?", ans: "R", options: ["S", "R", "Q", "P"] },
+            { seq: "2, 3, 5, 7, 11, ?", ans: "13", options: ["12", "13", "14", "15"] },
+            { seq: "10, 22, 46, 94, ?", ans: "190", options: ["142", "186", "190", "194"] },
+            { seq: "1, 8, 27, 64, ?", ans: "125", options: ["81", "100", "121", "125"] },
+            { seq: "7, 9, 13, 21, ?", ans: "37", options: ["29", "33", "35", "37"] },
+            { seq: "80, 40, 20, ?, 5", ans: "10", options: ["15", "12", "10", "8"] },
+            { seq: "3, 4, 6, 9, 13, ?", ans: "18", options: ["16", "17", "18", "19"] },
+            { seq: "9, 18, 27, 36, ?", ans: "45", options: ["40", "42", "45", "54"] },
+            { seq: "121, 100, 81, 64, ?", ans: "49", options: ["50", "49", "45", "36"] },
+            { seq: "2, 5, 11, 23, ?", ans: "47", options: ["35", "42", "46", "47"] },
+            { seq: "1, 2, 6, 24, ?", ans: "120", options: ["60", "90", "100", "120"] }
+        ];
+
+        const BADGES_DEFINITION = {
+            "first_win": { name: "First Win", desc: "Successfully resolved any neurological testing module.", icon: "🌱" },
+            "streak_3": { name: "3-Day Streak", desc: "Maintained neural alignment sync for 3 sequential cycles.", icon: "⚡" },
+            "streak_7": { name: "7-Day Streak", desc: "Maintained neural alignment sync for 7 sequential cycles.", icon: "🔥" },
+            "speed_demon": { name: "Speed Demon", desc: "Clear a math operations track with more than 15s remaining.", icon: "🚀" },
+            "perfect_score": { name: "Perfect Score", desc: "Achieved a absolute 10/10 processing match in an evaluation.", icon: "🎯" },
+            "memory_master": { name: "Memory Master", desc: "Completed the Pro 6x6 spatial configuration layout.", icon: "🧠" },
+            "word_wizard": { name: "Word Wizard", desc: "Deciphered the secret vocabulary sequence array under 4 tries.", icon: "🔮" },
+            "math_genius": { name: "Math Genius", desc: "Resolved a 10-track hard tier difficulty arithmetic batch.", icon: "👑" }
+        };
+
+        // --- STATE DEEP INTERFACE CONTROLLER ---
+        let state = {
+            xp: 0,
+            level: 1,
+            streak: 1,
+            lastPlayedDate: "",
+            unlockedBadges: [],
+            settings: { sound: true, lightMode: false },
+            isPro: false
+        };
+
+        // --- SOUND GENERATOR ENGINE (WEB AUDIO API) ---
+        let audioCtx = null;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+        function playTone(freq, type, duration) {
+            if (!state.settings.sound) return;
+            try {
+                initAudio();
+                let osc = audioCtx.createOscillator();
+                let gainNode = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch(e) { console.error("Audio failure context", e); }
+        }
+        
+        function soundClick() { playTone(600, 'sine', 0.08); }
+        function soundCorrect() { playTone(880, 'sine', 0.1); setTimeout(() => playTone(1320, 'sine', 0.15), 80); }
+        function soundWrong() { playTone(220, 'sawtooth', 0.25); }
+        function soundLevelUp() {
+            let notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((f, i) => setTimeout(() => playTone(f, 'triangle', 0.2), i * 120));
+        }
+
+        // --- STORAGE PERSISTENCE HANDLERS ---
+        function loadState() {
+            const save = localStorage.getItem("mindspark_save_system");
+            if (save) {
+                try {
+                    state = Object.assign(state, JSON.parse(save));
+                    verifyStreak();
+                } catch(e) { console.error("Sectors corrupted, loading default templates."); }
+            }
+            updateStatsUI();
+            renderHomeBadges();
+        }
+
+        function saveState() {
+            localStorage.setItem("mindspark_save_system", JSON.stringify(state));
+            updateStatsUI();
+        }
+
+        function verifyStreak() {
+            if (!state.lastPlayedDate) return;
+            const today = new Date().toDateString();
+            const yesterday = new Date(Date.now() - 86400000).toDateString();
+            
+            if (state.lastPlayedDate !== today && state.lastPlayedDate !== yesterday) {
+                state.streak = 1; // Broken streak reset
+            }
+        }
+
+        function updateStatsUI() {
+            document.getElementById("display-streak").innerText = `🔥 ${state.streak} Day${state.streak > 1 ? 's' : ''}`;
+            document.getElementById("player-level").innerText = `Level ${state.level} Voyager`;
+            
+            const xpTargetNext = state.level * 500;
+            const currentLevelMinXp = (state.level - 1) * 500;
+            const progressXp = state.xp - currentLevelMinXp;
+            const percentage = Math.min(100, Math.max(0, (progressXp / 500) * 100));
+            
+            document.getElementById("player-xp-text").innerText = `${state.xp} / ${xpTargetNext} XP`;
+            document.getElementById("player-xp-bar").style.width = `${percentage}%`;
+            
+            if (state.isPro) {
+                document.querySelector(".pro-btn").innerText = "Pro Active ⭐";
+                document.getElementById("ad-banner-box").style.display = "none";
+                document.body.style.paddingBottom = "65px";
+            }
+        }
+
+        function addXP(amount) {
+            state.xp += amount;
+            const nextLevelTarget = state.level * 500;
+            if (state.xp >= nextLevelTarget) {
+                state.level++;
+                setTimeout(() => {
+                    soundLevelUp();
+                    openModal("⚡ DATA LEVEL ELEVATION", `Fantastic! Your neural mapping density reached critical threshold. You advanced safely to <strong>Level ${state.level}</strong>!`);
+                }, 600);
+            }
+            const today = new Date().toDateString();
+            if (state.lastPlayedDate !== today) {
+                if (state.lastPlayedDate === new Date(Date.now() - 86400000).toDateString()) {
+                    state.streak++;
+                }
+                state.lastPlayedDate = today;
+                
+                if(state.streak >= 3) awardBadge("streak_3");
+                if(state.streak >= 7) awardBadge("streak_7");
+            }
+            saveState();
+        }
+
+        function awardBadge(id) {
+            if (!state.unlockedBadges.includes(id)) {
+                state.unlockedBadges.push(id);
+                saveState();
+                renderHomeBadges();
+                setTimeout(() => {
+                    openModal("🏅 ACQUISITION LOGGED", `Achievement Unlocked: <strong>${BADGES_DEFINITION[id].name}</strong><br>${BADGES_DEFINITION[id].desc}`);
+                }, 1000);
+            }
+        }
+
+        // --- APP NAVIGATION ENGINE ---
+        function showView(viewId) {
+            soundClick();
+            // Stop potential active loop timers
+            clearInterval(numSparkState.timerId);
+            clearInterval(logicSparkState.timerId);
+            clearInterval(memorySparkState.timerId);
+
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            
+            const view = document.getElementById(`view-${viewId}`);
+            if (view) view.classList.add('active');
+            
+            const nav = document.getElementById(`nav-${viewId}`);
+            if (nav) nav.classList.add('active');
+
+            if(viewId === 'leaderboard') renderLeaderboard();
+            if(viewId === 'badges') renderBadgesGallery();
+            
+            window.scrollTo(0,0);
+        }
+
+        // --- MODAL DIALOG ENGINE ---
+        function openModal(title, bodyHtml) {
+            document.getElementById("modal-title").innerHTML = title;
+            document.getElementById("modal-body").innerHTML = bodyHtml;
+            document.getElementById("global-modal").style.display = "flex";
+        }
+        function closeModal() {
+            soundClick();
+            document.getElementById("global-modal").style.display = "none";
+        }
+        function openProModal() {
+            openModal("⭐ SYSTEM ELEVATION (PRO)", `
+                <p style="margin-bottom:15px; font-size:0.9rem; color:var(--text-muted);">De-encapsulate complete hardware operational profiles.</p>
+                <div style="text-align:left; background:rgba(0,0,0,0.2); padding:15px; border-radius:12px; font-size:0.85rem; margin-bottom:20px; line-height:1.6;">
+                    🚀 • Eliminate all bottom banner advertisement allocations.<br>
+                    🧩 • Unlock comprehensive 6x6 configurations inside Memory modules.<br>
+                    📈 • Access global tracking optimization parameters.
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <button class="primary-btn" style="font-size:0.85rem; padding:10px;" onclick="activateFakePro()">$2.99 / Month</button>
+                    <button class="primary-btn" style="font-size:0.85rem; padding:10px; background:var(--gold); color:black;" onclick="activateFakePro()">$4.99 One-Time</button>
+                </div>
+            `);
+        }
+        function activateFakePro() {
+            state.isPro = true;
+            saveState();
+            closeModal();
+            openModal("🌟 PRIVILEGE VERIFIED", "Thank you for upgrading! Your architecture has been safely adjusted to premium tier configurations.");
+        }
+
+        // --- WORDSPARK CORE IMPLEMENTATION ---
+        let wordSparkState = { target: "", currentGuess: "", row: 0, maxRow: 6, isDaily: false, gameOver: false };
+        
+        function startWordSpark(isDailyChallenge = false) {
+            showView('wordspark');
+            wordSparkState.isDaily = isDailyChallenge;
+            wordSparkState.gameOver = false;
+            wordSparkState.row = 0;
+            wordSparkState.currentGuess = "";
+            
+            if (isDailyChallenge) {
+                // Seed based on date integer day value
+                let dayCode = new Date().getDate() + new Date().getMonth();
+                wordSparkState.target = WORD_POOL[dayCode % WORD_POOL.length];
+                document.getElementById("wordspark-mode-indicator").innerText = "⚡ RUNNING CRITICAL DAILY CHALLENGE TRACK";
+            } else {
+                wordSparkState.target = WORD_POOL[Math.floor(Math.random() * WORD_POOL.length)];
+                document.getElementById("wordspark-mode-indicator").innerText = "STANDARD SYNTAX PRACTICE SECTOR";
+            }
+
+            // Build Matrix rows grid Layout
+            const container = document.getElementById("wordle-grid-container");
+            container.innerHTML = "";
+            for (let r = 0; r < wordSparkState.maxRow; r++) {
+                let rowDiv = document.createElement("div");
+                rowDiv.className = "wordle-row";
+                for (let c = 0; c < 5; c++) {
+                    let tile = document.createElement("div");
+                    tile.className = "wordle-tile";
+                    tile.id = `wt-${r}-${c}`;
+                    rowDiv.appendChild(tile);
+                }
+                container.appendChild(rowDiv);
+            }
+            buildWordleKeyboard();
+        }
+
+        function buildWordleKeyboard() {
+            const kbLayout = [
+                ["Q","W","E","R","T","Y","U","I","O","P"],
+                ["A","S","D","F","G","H","J","K","L"],
+                ["ENTER", "Z","X","C","V","B","N","M", "DEL"]
+            ];
+            const targetKb = document.getElementById("wordle-keyboard");
+            targetKb.innerHTML = "";
+            
+            kbLayout.forEach(row => {
+                let rowDiv = document.createElement("div");
+                rowDiv.className = "keyboard-row";
+                row.forEach(keyText => {
+                    let button = document.createElement("button");
+                    button.innerText = keyText;
+                    button.className = "key";
+                    button.id = `key-${keyText}`;
+                    if (keyText === "ENTER" || keyText === "DEL") button.classList.add("wide");
+                    button.onclick = () => handleKeyPress(keyText);
+                    rowDiv.appendChild(button);
+                });
+                targetKb.appendChild(rowDiv);
+            });
+        }
+
+        function handleKeyPress(key) {
+            if (wordSparkState.gameOver) return;
+            
+            if (key === "DEL") {
+                if (wordSparkState.currentGuess.length > 0) {
+                    wordSparkState.currentGuess = wordSparkState.currentGuess.slice(0, -1);
+                    soundClick();
+                    updateWordleRowUI();
+                }
+            } else if (key === "ENTER") {
+                if (wordSparkState.currentGuess.length === 5) {
+                    evaluateWordleRow();
+                } else {
+                    soundWrong();
+                }
+            } else {
+                if (wordSparkState.currentGuess.length < 5) {
+                    wordSparkState.currentGuess += key;
+                    soundClick();
+                    updateWordleRowUI();
+                    let activeTile = document.getElementById(`wt-${wordSparkState.row}-${wordSparkState.currentGuess.length - 1}`);
+                    activeTile.classList.add("pop");
+                    setTimeout(() => activeTile.classList.remove("pop"), 100);
+                }
+            }
+        }
+
+        function updateWordleRowUI() {
+            for (let c = 0; c < 5; c++) {
+                let tile = document.getElementById(`wt-${wordSparkState.row}-${c}`);
+                tile.innerText = wordSparkState.currentGuess[c] || "";
+            }
+        }
+
+        function evaluateWordleRow() {
+            const guess = wordSparkState.currentGuess;
+            const target = wordSparkState.target;
+            let targetLetterCounts = {};
+            
+            for(let i=0; i<5; i++) {
+                targetLetterCounts[target[i]] = (targetLetterCounts[target[i]] || 0) + 1;
+            }
+
+            let matches = Array(5).fill("absent");
+
+            // First pass: locate absolute positional matching greens
+            for (let i = 0; i < 5; i++) {
+                if (guess[i] === target[i]) {
+                    matches[i] = "correct";
+                    targetLetterCounts[guess[i]]--;
+                }
+            }
+
+            // Second pass: locate distributed matches yellow
+            for (let i = 0; i < 5; i++) {
+                if (matches[i] !== "correct") {
+                    if (targetLetterCounts[guess[i]] && targetLetterCounts[guess[i]] > 0) {
+                        matches[i] = "present";
+                        targetLetterCounts[guess[i]]--;
+                    }
+                }
+            }
+
+            // Animate dynamic color states
+            for (let i = 0; i < 5; i++) {
+                let tile = document.getElementById(`wt-${wordSparkState.row}-${i}`);
+                let char = guess[i];
+                setTimeout(() => {
+                    tile.classList.add(matches[i]);
+                    let keyBtn = document.getElementById(`key-${char}`);
+                    if (keyBtn) {
+                        if (matches[i] === "correct") {
+                            keyBtn.className = "key correct";
+                        } else if (matches[i] === "present" && !keyBtn.classList.contains("correct")) {
+                            keyBtn.className = "key present";
+                        } else if (matches[i] === "absent" && !keyBtn.classList.contains("correct") && !keyBtn.classList.contains("present")) {
+                            keyBtn.className = "key absent";
+                        }
+                    }
+                }, i * 150);
+            }
+
+            setTimeout(() => {
+                if (guess === target) {
+                    soundCorrect();
+                    wordSparkState.gameOver = true;
+                    let xpWon = wordSparkState.isDaily ? 100 : 50;
+                    addXP(xpWon);
+                    awardBadge("first_win");
+                    if(wordSparkState.row < 4) awardBadge("word_wizard");
+                    
+                    let emojis = generateWordleEmojiGrid(matches);
+                    openModal("🎉 DECRYPT SUCCESSFUL", `You successfully isolated the target matrix sequence: <strong>${target}</strong>.<br><br>Gained +${xpWon} XP.<br><br>${emojis}`);
+                    showView('home');
+                } else {
+                    wordSparkState.row++;
+                    wordSparkState.currentGuess = "";
+                    if (wordSparkState.row >= wordSparkState.maxRow) {
+                        soundWrong();
+                        wordSparkState.gameOver = true;
+                        openModal("❌ STRUCTURAL BREAKDOWN", `Matrix configuration limit arrived. The target array structural definition was: <strong>${target}</strong>.`);
+                        showView('home');
+                    }
+                }
+            }, 800);
+        }
+
+        function generateWordleEmojiGrid(lastRowMatches) {
+            let rowBlocks = "";
+            document.querySelectorAll(".wordle-row").forEach(r => {
+                let text = "";
+                r.querySelectorAll(".wordle-tile").forEach(t => {
+                    if(t.classList.contains("correct")) text += "🟩";
+                    else if(t.classList.contains("present")) text += "🟨";
+                    else if(t.classList.contains("absent")) text += "⬛";
+                });
+                if(text) rowBlocks += text + "<br>";
+            });
+            return `<div style="font-size:1.1rem; line-height:1.2;">${rowBlocks}</div>`;
+        }
+
+        function startDailyChallenge() {
+            startWordSpark(true);
+        }
+
+        // --- NUMSPARK CORE IMPLEMENTATION ---
+        let numSparkState = { currentQuestionIdx: 0, totalQuestions: 10, difficulty: "easy", score: 0, timeLeft: 30, timerId: null, currentAnswer: "" };
+
+        function startNumSpark() {
+            showView('numspark');
+            numSparkState.currentQuestionIdx = 0;
+            numSparkState.score = 0;
+            generateNumQuestion();
+        }
+
+        function setNumDifficulty(level) {
+            soundClick();
+            numSparkState.difficulty = level;
+            document.querySelectorAll("[id^='btn-diff-']").forEach(b => b.classList.remove('active'));
+            document.getElementById(`btn-diff-${level}`).classList.add('active');
+            startNumSpark();
+        }
+
+        function generateNumQuestion() {
+            numSparkState.currentQuestionIdx++;
+            if (numSparkState.currentQuestionIdx > numSparkState.totalQuestions) {
+                endNumSparkRound();
+                return;
+            }
+
+            document.getElementById("numspark-progress").innerText = `Question ${numSparkState.currentQuestionIdx} / ${numSparkState.totalQuestions}`;
+            document.getElementById("numspark-feedback").innerText = "";
+            
+            let a, b, op, operations = ['+', '-', '*'];
+            let maxVal = numSparkState.difficulty === 'easy' ? 10 : numSparkState.difficulty === 'medium' ? 50 : 200;
+            
+            if (numSparkState.difficulty === 'easy') {
+                a = Math.floor(Math.random() * 9) + 1;
+                b = Math.floor(Math.random() * 9) + 1;
+                op = operations[Math.floor(Math.random() * 2)]; // Limit simple mult
+            } else if (numSparkState.difficulty === 'medium') {
+                a = Math.floor(Math.random() * 40) + 10;
+                b = Math.floor(Math.random() * 40) + 10;
+                op = operations[Math.floor(Math.random() * operations.length)];
+            } else {
+                a = Math.floor(Math.random() * 150) + 50;
+                b = Math.floor(Math.random() * 150) + 50;
+                op = operations[Math.floor(Math.random() * operations.length)];
+                if (op === '*') { a = Math.floor(Math.random() * 20) + 5; b = Math.floor(Math.random() * 12) + 2; }
+            }
+
+            let questionText = `${a} ${op} ${b}`;
+            let correctVal = eval(questionText);
+            numSparkState.currentAnswer = correctVal.toString();
+
+            document.getElementById("numspark-question").innerText = `${questionText} = ?`;
+
+            // Build Multiple Choices Base Array Grid
+            let choices = new Set([correctVal]);
+            while (choices.size < 4) {
+                let offset = (Math.floor(Math.random() * 7) + 1) * (Math.random() > 0.5 ? 1 : -1);
+                choices.add(correctVal + offset);
+            }
+            
+            let randomizedChoices = Array.from(choices).sort(() => Math.random() - 0.5);
+            const optionsBox = document.getElementById("numspark-options");
+            optionsBox.innerHTML = "";
+
+            randomizedChoices.forEach(val => {
+                let btn = document.createElement("button");
+                btn.className = "btn-option";
+                btn.innerText = val;
+                btn.onclick = () => checkNumAnswer(val.toString(), btn);
+                optionsBox.appendChild(btn);
+            });
+
+            // Start countdown clock mechanics
+            numSparkState.timeLeft = 30;
+            clearInterval(numSparkState.timerId);
+            updateNumTimerUI();
+            numSparkState.timerId = setInterval(() => {
+                numSparkState.timeLeft--;
+                updateNumTimerUI();
+                if (numSparkState.timeLeft <= 0) {
+                    clearInterval(numSparkState.timerId);
+                    soundWrong();
+                    generateNumQuestion(); // Automatically proceed on failure timeout
+                }
+            }, 1000);
+        }
+
+        function updateNumTimerUI() {
+            const el = document.getElementById("numspark-timer");
+            el.innerText = `${numSparkState.timeLeft}s`;
+            if (numSparkState.timeLeft < 10) el.classList.add("urgent");
+            else el.classList.remove("urgent");
+        }
+
+        function checkNumAnswer(selectedVal, btnEl) {
+            clearInterval(numSparkState.timerId);
+            if (selectedVal === numSparkState.currentAnswer) {
+                soundCorrect();
+                numSparkState.score += 10;
+                document.getElementById("numspark-feedback").innerHTML = "<span style='color:var(--teal);'>✦ EXCELLENT STACK ALIGNMENT</span>";
+                btnEl.style.backgroundColor = "rgba(78, 205, 196, 0.3)";
+            } else {
+                soundWrong();
+                numSparkState.score = Math.max(0, numSparkState.score - 5);
+                document.getElementById("numspark-feedback").innerHTML = "<span style='color:var(--coral);'>⚠ DATA MISCALCULATION (-5)</span>";
+                btnEl.style.backgroundColor = "rgba(255, 107, 107, 0.3)";
+            }
+            setTimeout(generateNumQuestion, 600);
+        }
+
+        function endNumSparkRound() {
+            let stars = numSparkState.score >= 80 ? "⭐⭐⭐" : numSparkState.score >= 50 ? "⭐⭐" : "⭐";
+            addXP(50);
+            awardBadge("first_win");
+            if(numSparkState.score >= 100) awardBadge("perfect_score");
+            if(numSparkState.timeLeft > 15 && numSparkState.score >= 80) awardBadge("speed_demon");
+            if(numSparkState.difficulty === 'hard' && numSparkState.score >= 80) awardBadge("math_genius");
+            
+            openModal("🏁 TRACK COMPLETED", `
+                <div style="font-size:1.5rem; margin-bottom:10px;">${stars}</div>
+                Your evaluated processing score hit: <strong>${numSparkState.score} Pts</strong>.<br>
+                Synthesized +50 XP directly to your neural core dashboard.
+            `);
+            showView('home');
+        }
+
+        // --- LOGICSPARK CORE IMPLEMENTATION ---
+        let logicSparkState = { currentIdx: 0, totalPuzzles: 10, score: 0, timeLeft: 45, timerId: null, trackingList: [] };
+
+        function startLogicSpark() {
+            showView('logicspark');
+            logicSparkState.currentIdx = 0;
+            logicSparkState.score = 0;
+            // Draw random subset of built-in puzzles template array
+            logicSparkState.trackingList = [...LOGIC_PATTERNS].sort(() => Math.random() - 0.5).slice(0, 10);
+            generateLogicQuestion();
+        }
+
+        function generateLogicQuestion() {
+            logicSparkState.currentIdx++;
+            if (logicSparkState.currentIdx > logicSparkState.totalPuzzles) {
+                endLogicSparkRound();
+                return;
+            }
+
+            document.getElementById("logicspark-progress").innerText = `Puzzle ${logicSparkState.currentIdx} / ${logicSparkState.totalPuzzles}`;
+            document.getElementById("logicspark-feedback").innerText = "";
+
+            let activeData = logicSparkState.trackingList[logicSparkState.currentIdx - 1];
+            document.getElementById("logicspark-question").innerText = activeData.seq;
+
+            const optionsBox = document.getElementById("logicspark-options");
+            optionsBox.innerHTML = "";
+
+            activeData.options.forEach(choice => {
+                let btn = document.createElement("button");
+                btn.className = "btn-option";
+                btn.innerText = choice;
+                btn.onclick = () => checkLogicAnswer(choice, activeData.ans, btn);
+                optionsBox.appendChild(btn);
+            });
+
+            logicSparkState.timeLeft = 45;
+            clearInterval(logicSparkState.timerId);
+            document.getElementById("logicspark-timer").innerText = `${logicSparkState.timeLeft}s`;
+
+            logicSparkState.timerId = setInterval(() => {
+                logicSparkState.timeLeft--;
+                document.getElementById("logicspark-timer").innerText = `${logicSparkState.timeLeft}s`;
+                if(logicSparkState.timeLeft <= 0) {
+                    clearInterval(logicSparkState.timerId);
+                    soundWrong();
+                    generateLogicQuestion();
+                }
+            }, 1000);
+        }
+
+        function checkLogicAnswer(selected, correct, btnEl) {
+            clearInterval(logicSparkState.timerId);
+            const encouragement = ["Brilliant!", "Outstanding!", "Magnificent!", "Sharp choice!"];
+            if (selected === correct) {
+                soundCorrect();
+                logicSparkState.score += 10;
+                let msg = encouragement[Math.floor(Math.random() * encouragement.length)];
+                document.getElementById("logicspark-feedback").innerHTML = `<span style='color:var(--violet);'>✦ ${msg}</span>`;
+                btnEl.style.backgroundColor = "rgba(167, 139, 250, 0.3)";
+            } else {
+                soundWrong();
+                document.getElementById("logicspark-feedback").innerHTML = "<span style='color:var(--text-muted);'>Close! Keep training...</span>";
+                btnEl.style.backgroundColor = "rgba(255,255,255,0.05)";
+            }
+            setTimeout(generateLogicQuestion, 800);
+        }
+
+        function endLogicSparkRound() {
+            addXP(50);
+            awardBadge("first_win");
+            if (logicSparkState.score >= 100) awardBadge("perfect_score");
+            openModal("🧩 EQUILIBRIUM ATTAINED", `
+                Sequential linear mapping verified.<br>
+                Final Metrics: <strong>${logicSparkState.score}/100 Score</strong>.<br>
+                Dispatched +50 XP validation array.
+            `);
+            showView('home');
+        }
+
+        // --- MEMORYSPARK CORE IMPLEMENTATION ---
+        let memorySparkState = { size: 4, cards: [], flipped: [], matchedCount: 0, timerVal: 0, timerId: null };
+        const EMOJI_POOL = ['🐶','🐱','🦊','🐻','🦁','🐯','🐸','🦋','🌸','🎯','🚀','⚡','🐼','🐨','🐷','🐵','🍍','🍉','🎈','🎨','🎸','⚽','🪐','💎'];
+
+        function startMemorySpark() {
+            showView('memoryspark');
+            initMemoryGame();
+        }
+
+        function setMemoryGrid(dimension) {
+            soundClick();
+            if (dimension === 6 && !state.isPro) {
+                openProModal();
+                return;
+            }
+            memorySparkState.size = dimension;
+            document.querySelectorAll("[id^='btn-mem-']").forEach(b => b.classList.remove('active'));
+            document.getElementById(`btn-mem-${dimension}`).classList.add('active');
+            initMemoryGame();
+        }
+
+        function initMemoryGame() {
+            clearInterval(memorySparkState.timerId);
+            memorySparkState.matchedCount = 0;
+            memorySparkState.flipped = [];
+            memorySparkState.timerVal = 0;
+            document.getElementById("memoryspark-timer").innerText = "0s";
+            
+            let pairsNeeded = (memorySparkState.size * memorySparkState.size) / 2;
+            let subsetEmojis = [...EMOJI_POOL].sort(() => Math.random() - 0.5).slice(0, pairsNeeded);
+            let combined = [...subsetEmojis, ...subsetEmojis].sort(() => Math.random() - 0.5);
+
+            const gridContainer = document.getElementById("memory-grid-container");
+            gridContainer.style.gridTemplateColumns = `repeat(${memorySparkState.size}, 1fr)`;
+            gridContainer.innerHTML = "";
+
+            combined.forEach((emoji, index) => {
+                let card = document.createElement("div");
+                card.className = "memory-card";
+                card.dataset.emoji = emoji;
+                card.dataset.index = index;
+
+                let front = document.createElement("div");
+                front.className = "card-front";
+                front.innerText = "？";
+
+                let back = document.createElement("div");
+                back.className = "card-back";
+                back.innerText = emoji;
+
+                card.appendChild(front);
+                card.appendChild(back);
+                card.onclick = () => flipMemoryCard(card);
+                
+                gridContainer.appendChild(card);
+            });
+
+            // Start up-timer tracking clock
+            memorySparkState.timerId = setInterval(() => {
+                memorySparkState.timerVal++;
+                document.getElementById("memoryspark-timer").innerText = `${memorySparkState.timerVal}s`;
+            }, 1000);
+        }
+
+        function flipMemoryCard(card) {
+            if (card.classList.contains('flipped') || card.classList.contains('matched') || memorySparkState.flipped.length >= 2) return;
+
+            soundClick();
+            card.classList.add('flipped');
+            memorySparkState.flipped.push(card);
+
+            if (memorySparkState.flipped.length === 2) {
+                let c1 = memorySparkState.flipped[0];
+                let c2 = memorySparkState.flipped[1];
+
+                if (c1.dataset.emoji === c2.dataset.emoji) {
+                    // Match found
+                    setTimeout(() => {
+                        soundCorrect();
+                        c1.classList.add('matched');
+                        c2.classList.add('matched');
+                        memorySparkState.matchedCount += 2;
+                        memorySparkState.flipped = [];
+
+                        let totalCells = memorySparkState.size * memorySparkState.size;
+                        if (memorySparkState.matchedCount === totalCells) {
+                            endMemoryRound();
+                        }
+                    }, 300);
+                } else {
+                    // Mismatch roll back mechanics
+                    setTimeout(() => {
+                        soundWrong();
+                        c1.classList.remove('flipped');
+                        c2.classList.remove('flipped');
+                        memorySparkState.flipped = [];
+                    }, 1000);
+                }
+            }
+        }
+
+        function endMemoryRound() {
+            clearInterval(memorySparkState.timerId);
+            addXP(50);
+            awardBadge("first_win");
+            if(memorySparkState.size === 6) awardBadge("memory_master");
+            openModal("👁️ RETINAL MAP CLEAR", `
+                Spatial configuration matrix cleared successfully.<br>
+                Elapsed Execution Window: <strong>${memorySparkState.timerVal} Seconds</strong>.<br>
+                Transmitted +50 XP structural validation matrix blocks.
+            `);
+            showView('home');
+        }
+
+        // --- SUB-PANELS AND GALLERY COMPONENT DOM GENERATORS ---
+        function renderHomeBadges() {
+            const target = document.getElementById("home-badges-row");
+            target.innerHTML = "";
+            Object.keys(BADGES_DEFINITION).forEach(key => {
+                let unlocked = state.unlockedBadges.includes(key);
+                let div = document.createElement("div");
+                div.className = `badge-icon ${unlocked ? 'unlocked' : ''}`;
+                div.innerText = unlocked ? BADGES_DEFINITION[key].icon : "🔒";
+                div.title = `${BADGES_DEFINITION[key].name}: ${BADGES_DEFINITION[key].desc}`;
+                target.appendChild(div);
+            });
+        }
+
+        function renderLeaderboard() {
+            let baseRankings = [
+                { name: "NeuroAlchemist", xp: 4800 },
+                { name: "SynapseSurge", xp: 4150 },
+                { name: "QuantumThinker", xp: 3600 },
+                { name: "CerebralApex", xp: 2900 },
+                { name: "LogicOverlord", xp: 2100 },
+                { name: "DataVoyager_01", xp: 1450 },
+                { name: "MatrixBreaker", xp: 950 },
+                { name: "DeepFocus", xp: 400 },
+                { name: "NeuronSparker", xp: 150 }
+            ];
+            
+            // Insert user into standard data matrix stream
+            baseRankings.push({ name: "You (Subject Alpha)", xp: state.xp, isUser: true });
+            baseRankings.sort((a, b) => b.xp - a.xp);
+
+            const container = document.getElementById("leaderboard-target");
+            container.innerHTML = "";
+
+            baseRankings.forEach((player, idx) => {
+                let div = document.createElement("div");
+                div.className = `leaderboard-item ${player.isUser ? 'user-row' : ''}`;
+                div.innerHTML = `
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <span style="font-weight:bold; color:var(--gold);">#${idx + 1}</span>
+                        <span>${player.name}</span>
+                    </div>
+                    <span style="font-weight:bold; font-family:'Syne';">${player.xp} XP</span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function renderBadgesGallery() {
+            const container = document.getElementById("badges-grid-target");
+            container.innerHTML = "";
+            Object.keys(BADGES_DEFINITION).forEach(key => {
+                let unlocked = state.unlockedBadges.includes(key);
+                let item = document.createElement("div");
+                item.className = "leaderboard-item";
+                item.style.opacity = unlocked ? "1" : "0.4";
+                item.innerHTML = `
+                    <div style="display:flex; align-items:center; gap:15px;">
+                        <div style="font-size:2rem;">${unlocked ? BADGES_DEFINITION[key].icon : "🔒"}</div>
+                        <div style="text-align:left;">
+                            <h4 class="font-heading" style="color:${unlocked ? 'var(--teal)' : 'var(--text-muted)'};">${BADGES_DEFINITION[key].name}</h4>
+                            <p style="font-size:0.75rem; color:var(--text-muted);">${BADGES_DEFINITION[key].desc}</p>
+                        </div>
+                    </div>
+                    <span style="font-size:0.75rem; font-weight:bold; color:var(--gold);">${unlocked ? "ACTIVE" : "STABLE"}</span>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // --- PREFERENCES & CONFIG ENGINE CONTROL ---
+        function toggleSoundSetting() {
+            state.settings.sound = document.getElementById("setting-sound").checked;
+            saveState();
+            soundClick();
+        }
+
+        function toggleLightModeSetting() {
+            state.settings.lightMode = document.getElementById("setting-lightmode").checked;
+            saveState();
+            if(state.settings.lightMode) document.body.classList.add("light-mode");
+            else document.body.classList.remove("light-mode");
+        }
+
+        function resetSystemProgress() {
+            if(confirm("Confirm deletion of all hardware memory blocks? This resets your XP, levels, and badges permanently.")) {
+                localStorage.removeItem("mindspark_save_system");
+                state = { xp: 0, level: 1, streak: 1, lastPlayedDate: "", unlockedBadges: [], settings: { sound: true, lightMode: false }, isPro: false };
+                document.body.classList.remove("light-mode");
+                document.getElementById("setting-sound").checked = true;
+                document.getElementById("setting-lightmode").checked = false;
+                saveState();
+                renderHomeBadges();
+                showView('home');
+            }
+        }
+
+        // --- LIFECYCLE SEED BOOTLOADER ---
+        window.onload = () => {
+            loadState();
+            // Sync UI setting components natively
+            document.getElementById("setting-sound").checked = state.settings.sound;
+            document.getElementById("setting-lightmode").checked = state.settings.lightMode;
+            if(state.settings.lightMode) document.body.classList.add("light-mode");
+        };
+    </script>
+</body>
+</html>
